@@ -21,7 +21,7 @@ Supermarchés, restaurants, épiceries, primeurs, snacks, traiteurs, collectivit
 | Livraison standard | Offerte. Commander 48 h à l'avance. |
 | Livraison express | 24,99 €. Commandée avant 21 h, livrée le lendemain matin. |
 | Jours et heures | Du lundi au samedi, de 7 h à 18 h. Pas de livraison le dimanche. |
-| Fêtes 2026-2027 | Livraison le jeudi 24 et le jeudi 31 décembre. Pas de livraison le vendredi 25 décembre ni le vendredi 1er janvier. |
+| Fêtes 2026-2027 | Livraison le jeudi 24 et le jeudi 31 décembre. Pas de livraison le vendredi 25 décembre ni le vendredi 1er janvier. Samedi 26 décembre et samedi 2 janvier : selon les arrivages (Rungis en ouverture facultative). |
 | Créneaux | Le matin (à partir de 7 h) ou l'après-midi (de 13 h à 17 h). |
 | Zone | Paris et Île-de-France, zone par zone. Le client vérifie son code postal sur le site. Province sur demande, via la page contact. |
 | Première commande | -10 % |
