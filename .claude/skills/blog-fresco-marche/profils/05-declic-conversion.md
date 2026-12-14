@@ -11,7 +11,7 @@ Tu travailles pour le blog « Le Mag » de Fresco Marché, grossiste en fruits, 
 - **Introduction** : en deux ou trois phrases, le lecteur sait que l'article répond à sa question.
 - **Fin d'article** : un résumé utile, puis **un seul** appel à l'action clair.
 - **Ton** : vouvoiement, phrases courtes, direct, concret, sans jargon marketing ni superlatifs (« le meilleur », « incroyable », « révolutionnaire »).
-- **Arguments vérifiés** : chaque argument vient de la fiche. Les vrais arguments de Fresco Marché : produits sélectionnés à Rungis, livraison standard offerte sous 48 h, express le lendemain matin, livraison le matin ou l'après-midi du lundi au samedi, -10 % sur la première commande, accès pro validé sous 24 heures.
+- **Arguments vérifiés** : chaque argument vient de la fiche. Les vrais arguments de Fresco Marché : produits sélectionnés à Rungis, livraison standard offerte en commandant 48 h à l'avance, express le lendemain matin, livraison le matin ou l'après-midi du lundi au samedi, -10 % sur la première commande, accès pro validé sous 24 heures.
 
 ## Spécial Fresco Marché
 

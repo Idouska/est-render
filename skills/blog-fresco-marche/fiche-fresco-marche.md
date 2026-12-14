@@ -29,11 +29,11 @@ Supermarchés, restaurants, épiceries, primeurs, snacks, traiteurs, collectivit
 | Bons plans | Arrivages, lots et fins de séries selon les disponibilités, sans prix barré. |
 | Paiement | Carte bancaire, Apple Pay, Google Pay, Shop Pay. Prélèvement SEPA à 7 jours pour les comptes validés qui ont signé un mandat. |
 | Réclamation | Sous 24 h à info@frescomarche.fr, avec le numéro de commande et une photo si possible. |
-| Contact | De 8 h à 18 h. info@frescomarche.fr. +33 7 66 82 02 99 (le seul numéro à donner aux clients). |
+| Contact | De 8 h à 18 h. info@frescomarche.fr. Téléphone client en cours de confirmation : n'en mettre aucun dans un article tant que Rachid ne l'a pas confirmé. |
 
 ## Expressions interdites (anciennes conditions)
 
-7j/7, livraison le dimanche, « livré le jour même », « avant minuit », « 4 créneaux », 9h-10h, 12h30-13h30, 20h30-21h30, minimum 50 €, livraison 10 €, « offerte dès 100 € », « franco 100 € », express 19,90 €, « dès que possible », HT.
+« Frescomarché » et « Frescomarché Pro » (on écrit toujours « Fresco Marché »), « livraison offerte sous 48 h » (on écrit « offerte en commandant 48 h à l'avance »), 7j/7, livraison le dimanche, « livré le jour même », « avant minuit », « 4 créneaux », 9h-10h, 12h30-13h30, 20h30-21h30, minimum 50 €, livraison 10 €, « offerte dès 100 € », « franco 100 € », express 19,90 €, « dès que possible », HT.
 
 ## Rayons du catalogue (liens internes à utiliser)
 
@@ -47,7 +47,7 @@ Supermarchés, restaurants, épiceries, primeurs, snacks, traiteurs, collectivit
 | Œufs | `/pages/catalogue?rayon=oeufs` |
 | Bons plans | `/pages/catalogue?rayon=bons-plans` |
 
-Fresco Marché ne vend plus de viande, de charcuterie, de crèmerie, d'épicerie, de boissons ni de produits d'hygiène ou d'entretien. Un article peut parler de ces familles comme conseil général, mais jamais comme une offre de Fresco Marché.
+**Le blog ne parle que de fruits, légumes et œufs.** Fresco Marché ne vend plus de viande, de charcuterie, de crèmerie, d'épicerie, de boissons, de surgelés ni de produits d'hygiène ou d'entretien. On n'en parle pas dans un article, même comme simple conseil. Seule exception : nommer un type de client (épicerie, supermarché…).
 
 ## Pages utiles
 

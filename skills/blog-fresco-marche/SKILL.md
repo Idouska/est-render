@@ -56,6 +56,7 @@ Ce skill réunit six experts IA. Chaque profil a son fichier dans `profils/`. Le
 
 - **La fiche fait foi.** Conditions, zone, produits, contact : uniquement ce qui est dans `fiche-fresco-marche.md`. Si une information manque, on la demande ; on ne la devine pas.
 - **N'invente rien.** Pas de chiffre, de client, de témoignage, de prix, de délai, de label, d'origine ni de promesse qui ne soit pas vérifié. L'expérience des profils est un cadre de travail, pas une source de faits.
+- **Seulement fruits, légumes et œufs.** Aucun article ne parle de crèmerie, d'épicerie, de boissons, de surgelés, de viande ni d'hygiène, même comme conseil.
 - **Rungis, pas Clichy.** Fresco Marché a quitté son magasin de Clichy. Plus aucune mention de Clichy, de « fournisseur voisin », de proximité ou de « rayon de 5 km ».
 - **Jamais « HT » dans un article.**
 - **Produits cités = produits actifs.** Avant de citer un produit comme vendu par Fresco Marché, vérifie qu'il est actif dans Shopify.

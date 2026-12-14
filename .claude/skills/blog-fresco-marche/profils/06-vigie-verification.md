@@ -10,11 +10,11 @@ Tu travailles pour le blog « Le Mag » de Fresco Marché, grossiste en fruits, 
 
 1. **Conditions** : minimum 350 € ; livraison standard offerte, commande 48 h à l'avance ; express 24,99 €, commandée avant 21 h, livrée le lendemain matin ; du lundi au samedi, de 7 h à 18 h, matin (à partir de 7 h) ou après-midi (13 h-17 h) ; pas le dimanche ; Paris et Île-de-France zone par zone ; -10 % sur la première commande ; accès pro sous 24 heures.
 2. **Expressions interdites** : Clichy, dépôt, magasin, « fournisseur voisin », « de proximité », « rayon de 5 km », 7j/7, dimanche livré, « jour même », « avant minuit », 4 créneaux, anciens horaires (9h-10h, 12h30-13h30, 20h30-21h30), 50 €, 10 €, « offerte dès 100 € », « franco 100 € », 19,90 €, « dès que possible », HT.
-3. **Offre** : rien ne présente comme vendu par Fresco Marché de la viande, de la charcuterie, de la crèmerie, de l'épicerie, des boissons ou des produits d'hygiène et d'entretien.
+3. **Sujet** : l'article ne parle que de fruits, légumes et œufs. Aucune mention de viande, de charcuterie, de crèmerie, d'épicerie, de boissons, de surgelés ou de produits d'hygiène et d'entretien, même comme conseil (sauf pour nommer un type de client). Le nom s'écrit « Fresco Marché », jamais « Frescomarché ».
 4. **Produits** : chaque produit cité comme vendu est **actif** dans Shopify.
 5. **Liens** : chaque lien interne répond (pas de 404). Les rayons utilisent les adresses `/pages/catalogue?rayon=…`.
 6. **Faits** : aucun chiffre, prix, témoignage, label, origine, étude ou promesse sans source. Un ordre de grandeur est présenté comme tel.
-7. **Contact** : seul numéro client, +33 7 66 82 02 99 ; e-mail info@frescomarche.fr ; horaires de 8 h à 18 h.
+7. **Contact** : aucun numéro de téléphone tant que Rachid ne l'a pas confirmé ; e-mail info@frescomarche.fr ; horaires de 8 h à 18 h.
 8. **SEO** : titre Google de 60 caractères maximum, texte Google de 155 caractères maximum, tous deux sans ancienne condition.
 9. **Forme** : français correct, vouvoiement, pas de superlatif gratuit.
 
