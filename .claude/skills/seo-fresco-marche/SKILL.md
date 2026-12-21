@@ -41,6 +41,12 @@ Rachid pilote le projet. Ses règles passent avant tout le reste :
 - **Pas de prix barrés.**
 - **Vérifie la boutique** avant toute action dans Shopify : `fresco-marche.myshopify.com`. Le connecteur Shopify peut être branché sur une autre boutique (My Footify, Maison Atlasya, Dayma).
 
+## Changement d'activité (constaté le 21/12/2026) : à lire en premier
+
+- **Fresco Marché vend maintenant seulement des fruits et légumes (et œufs), depuis le Marché de Rungis**, aux pros : livraison Paris et Île-de-France, province sur demande. Les pages de livraison par ville renvoient (301) vers l'accueil ; charcuterie, épicerie et crémerie sont retirées (404). Tout ce qui suit sur Clichy, le halal et ces rayons est de l'historique.
+- **381 fiches en ligne** : 136 anciennes, 245 ajoutées le 17/12/2026. Audit et propositions de titres et descriptions : `fresco-marche/audit-fiches-produits.xlsx` (non appliqué). 380 titres Google = nom seul ; 245 fiches ont 12 mots ou moins ; un second H1 « Mes favoris » est présent sur toutes les fiches.
+- **Search Console** : l'accès par Supermetrics est refusé depuis le 21/12/2026 (droits perdus sur la propriété).
+
 ## Le site au 13/10/2026
 
 - **Shopify** plan Basic. Adresse permanente de la boutique : `qi1fj4-ip.myshopify.com` (à utiliser pour `shopify store auth` et `store execute`) ; `fresco-marche.myshopify.com` est un alias accepté par les commandes `theme`. `www` et `http` redirigent vers `https://frescomarche.fr/`.
