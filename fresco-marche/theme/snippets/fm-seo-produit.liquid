@@ -1,0 +1,176 @@
+{%- comment -%}
+  Titre et description Google des fiches produit, écrits à partir de la fiche.
+
+  Ne remplace que les textes automatiques :
+  - titre égal au nom du produit (avec ou sans « | Fresco Marché ») ;
+  - description vide, « Origine : … », « Colisage : … » ou « … Disponible chez Fresco Marché. ».
+  Un titre ou une description écrits à la main dans Shopify sont toujours gardés.
+
+  Paramètres :
+  - champ : 'titre' ou 'description'
+  - actuel : page_title ou page_description
+
+  Lit dans la description du produit : « Origine : X. », « Colisage : Colis X. »
+  et la liste qui suit « Disponible en : ». Si l'origine change sur la fiche, Google lit la nouvelle.
+{%- endcomment -%}
+{%- liquid
+  assign nom = product.title | strip
+  assign nom_long = nom | append: '¤'
+  assign nom_court = nom_long | replace: ' en Vrac¤', '' | replace: ' Vrac¤', '' | replace: '¤', ''
+  assign resultat = actuel
+
+  if champ == 'titre'
+    assign suffixe = ' | ' | append: shop.name
+    assign titre_nu = nom | escape_once
+    assign titre_saisi = nom | append: suffixe | escape_once
+    assign titre_actuel = actuel | strip | escape_once
+    if titre_actuel == blank or titre_actuel == titre_nu or titre_actuel == titre_saisi
+      assign resultat = nom_court | append: ' en gros à Rungis' | append: suffixe
+      if resultat.size > 60
+        assign resultat = nom_court | append: ' en gros' | append: suffixe
+      endif
+      if resultat.size > 60
+        assign resultat = nom_court | append: suffixe
+      endif
+      assign resultat = resultat | escape_once
+    endif
+  else
+    assign texte_actuel = actuel | strip
+    assign debut_actuel = texte_actuel | slice: 0, 8
+    assign automatique = false
+    if texte_actuel == blank or debut_actuel == 'Origine ' or debut_actuel == 'Colisage' or debut_actuel == 'Disponib'
+      assign automatique = true
+    elsif texte_actuel contains 'Disponible chez Fresco'
+      assign automatique = true
+    endif
+
+    if automatique
+      assign resultat = ''
+
+      # 1. La première phrase de la fiche, quand elle décrit vraiment le produit
+      assign phrase = product.description | split: '</p>' | first | strip_html | strip | split: '. ' | first | strip
+      assign dernier = phrase | slice: -1, 1
+      if dernier != '.'
+        assign phrase = phrase | append: '.'
+      endif
+      assign debut_phrase = phrase | slice: 0, 4
+      if debut_phrase == 'Notr' or debut_phrase == 'Nos '
+        assign phrase_ok = true
+        assign a_eviter = 'riche|vitamin|braise|amer,|amer et|quière|choux ' | split: '|'
+        for mot in a_eviter
+          if phrase contains mot
+            assign phrase_ok = false
+          endif
+        endfor
+        if phrase_ok
+          assign fins = ' Vente en gros depuis Rungis, livraison Paris et Île-de-France.| Vente en gros depuis Rungis, livraison Île-de-France.| Vente en gros depuis Rungis pour les pros.| Vente en gros à Rungis.' | split: '|'
+          for fin in fins
+            assign essai = phrase | append: fin
+            if resultat == blank and essai.size <= 158
+              assign resultat = essai
+            endif
+          endfor
+        endif
+      endif
+
+      # 2. Sinon, l'origine et le colis indiqués sur la fiche
+      if resultat == blank
+        assign origines = ''
+        assign colis = ''
+        assign dans_liste = false
+        assign lignes = product.description | replace: '<', '¤<' | strip_html | strip_newlines | split: '¤'
+        for ligne_brute in lignes
+          assign ligne = ligne_brute | strip
+          if ligne == blank
+            continue
+          endif
+          assign fin_ligne = ligne | slice: -1, 1
+          if fin_ligne == '.'
+            assign taille = ligne.size | minus: 1
+            assign ligne = ligne | slice: 0, taille
+          endif
+          assign debut_ligne = ligne | slice: 0, 8
+          if debut_ligne == 'Origine '
+            assign origines = ligne | split: ':' | last | strip
+          elsif debut_ligne == 'Colisage'
+            assign colis = ligne | split: ':' | last | strip | remove_first: 'Colis x' | remove_first: 'Colis ' | strip
+          elsif debut_ligne == 'Disponib'
+            assign dans_liste = true
+          elsif dans_liste
+            assign valeur = ligne | split: ' — ' | first | strip
+            assign debut_valeur = valeur | slice: 0, 6
+            if debut_valeur == 'Colis '
+              assign valeur = valeur | remove_first: 'Colis x' | remove_first: 'Colis '
+              assign colis = colis | append: '¤' | append: valeur
+            else
+              assign origines = origines | append: '¤' | append: valeur
+            endif
+          endif
+        endfor
+
+        assign details = ''
+        assign liste = origines | split: '¤'
+        assign liste_propre = ''
+        for v in liste
+          if v != blank
+            assign liste_propre = liste_propre | append: v | append: '¤'
+          endif
+        endfor
+        assign liste = liste_propre | split: '¤'
+        for v in liste
+          if forloop.first
+            assign details = v
+          elsif forloop.last
+            assign details = details | append: ' et ' | append: v
+          else
+            assign details = details | append: ', ' | append: v
+          endif
+        endfor
+        if liste.size == 1
+          assign details = 'origine ' | append: details
+        elsif liste.size > 1
+          assign details = 'origines ' | append: details
+        endif
+
+        assign liste_propre = ''
+        assign liste = colis | split: '¤'
+        for v in liste
+          if v != blank
+            assign liste_propre = liste_propre | append: v | append: '¤'
+          endif
+        endfor
+        assign liste = liste_propre | split: '¤'
+        for v in liste
+          if forloop.first
+            if details != blank
+              assign details = details | append: ', '
+            endif
+            assign details = details | append: 'colis de ' | append: v
+          elsif forloop.last
+            assign details = details | append: ' ou ' | append: v
+          else
+            assign details = details | append: ', ' | append: v
+          endif
+        endfor
+
+        assign base = nom_court | append: ' en gros'
+        if details != blank
+          assign base = base | append: ' : ' | append: details
+        endif
+        assign base = base | append: '.'
+        assign fins = ' Pour restaurants, primeurs et épiceries. Marché de Rungis, livraison à Paris et en Île-de-France.| Pour restaurants, primeurs et épiceries. Rungis, livraison Paris et Île-de-France.| Pour restaurants et primeurs. Livraison Paris et Île-de-France.' | split: '|'
+        for fin in fins
+          assign essai = base | append: fin
+          if resultat == blank and essai.size <= 158
+            assign resultat = essai
+          endif
+        endfor
+        if resultat == blank
+          assign resultat = base | truncate: 158, '…'
+        endif
+      endif
+    endif
+  endif
+
+  echo resultat
+-%}
