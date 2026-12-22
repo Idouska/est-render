@@ -45,3 +45,9 @@ Incident corrigé pendant l'installation : après la duplication, le fichier `co
 - Zone : rayon de 5,5 km à vol d'oiseau autour du 120 rue Martre, qui couvre les 8 villes en entier.
 - Enregistrement sur le Mac : `shopify store auth --store qi1fj4-ip.myshopify.com --scopes read_online_store_pages,write_online_store_pages`, puis `node enregistrer-livraison.mjs --essai`, puis `node enregistrer-livraison.mjs`. Le titre affiché en haut des pages et leur adresse ne changent pas.
 - Vérifié sur le site le 21/10/2026 : texte, titre et description Google conformes sur les 8 pages, titre affiché inchangé, 27 liens internes en 200. Sauvegarde de l'ancienne version aussi sur le Mac : `~/fresco/sauvegarde-avant-2026-10-21.json`.
+
+## Fiches produit : titre et description Google automatiques (22/12/2026)
+
+- Règle : `theme/snippets/fm-seo-produit.liquid`, appelée dans `layout/theme.liquid` juste avant `<title>`. Elle ne remplace que les textes automatiques ; un titre ou une description écrits à la main sont gardés.
+- Testée sur les 381 fiches avec le moteur Liquid de Shopify : 381 titres (60 caractères au plus) et 381 descriptions (158 au plus), tous différents.
+- Installation sur une copie du thème en ligne, depuis le Mac : `node installer-seo-produit.mjs`. Publication par Rachid.
