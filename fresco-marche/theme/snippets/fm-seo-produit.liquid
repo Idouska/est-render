@@ -9,6 +9,7 @@
   Paramètres :
   - champ : 'titre' ou 'description'
   - actuel : page_title ou page_description
+  - marque : shop.name (titre seulement)
 
   Lit dans la description du produit : « Origine : X. », « Colisage : Colis X. »
   et la liste qui suit « Disponible en : ». Si l'origine change sur la fiche, Google lit la nouvelle.
@@ -20,7 +21,7 @@
   assign resultat = actuel
 
   if champ == 'titre'
-    assign suffixe = ' | ' | append: shop.name
+    assign suffixe = ' | ' | append: marque
     assign titre_nu = nom | escape_once
     assign titre_saisi = nom | append: suffixe | escape_once
     assign titre_actuel = actuel | strip | escape_once

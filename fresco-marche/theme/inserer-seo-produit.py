@@ -3,7 +3,7 @@ import sys
 p=sys.argv[1]; s=open(p,encoding='utf-8').read()
 APPEL='''    {%- comment -%} Fiches produit : titre et description Google écrits à partir de la fiche (snippets/fm-seo-produit.liquid) {%- endcomment -%}
     {%- if request.page_type == 'product' -%}
-      {%- capture fm_seo_titre -%}{% render 'fm-seo-produit', product: product, champ: 'titre', actuel: page_title %}{%- endcapture -%}
+      {%- capture fm_seo_titre -%}{% render 'fm-seo-produit', product: product, champ: 'titre', actuel: page_title, marque: shop.name %}{%- endcapture -%}
       {%- capture fm_seo_description -%}{% render 'fm-seo-produit', product: product, champ: 'description', actuel: page_description %}{%- endcapture -%}
       {%- assign fm_document_title = fm_seo_titre | strip -%}
       {%- assign fm_meta_description = fm_seo_description | strip_html | replace: '&#39;', "'" | replace: '&quot;', '"' | replace: '&amp;', '&' | strip | truncate: 160 -%}
