@@ -1,0 +1,4 @@
+{$DOMAINE} {
+	encode
+	reverse_proxy api:3000
+}

@@ -22,6 +22,8 @@ service de fond (les workers), une base PostgreSQL et un Redis. Sur Render, la
 somme des offres d'entrée de gamme se situe autour de 30 à 40 $ par mois.
 Vérifiez les tarifs en vigueur, ils bougent.
 
+**Sans budget d'hébergement** : voir [14-hebergement-gratuit.md](14-hebergement-gratuit.md).
+
 Render n'a rien d'obligatoire : le `Dockerfile` fonctionne sur n'importe quel
 hébergeur qui sait lancer un conteneur (Fly.io, Railway, Scaleway, Clever Cloud,
 un VPS avec Docker Compose). Le fichier `render.yaml` fourni est un raccourci,
