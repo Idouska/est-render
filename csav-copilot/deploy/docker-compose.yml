@@ -1,0 +1,160 @@
+# Tout cSAV Copilot sur une seule machine : application, base, sauvegardes, HTTPS.
+#
+#   ./installer.sh        première installation
+#   ./mettre-a-jour.sh    nouvelle version du code
+#   ./restaurer.sh FICHIER   recharger une base exportée
+#
+# Voir docs/14-hebergement-gratuit.md. Le docker-compose.yml du dossier parent
+# ne sert qu'au développement.
+
+name: csav
+
+x-journaux: &journaux
+  logging:
+    driver: json-file
+    options: { max-size: '10m', max-file: '3' }
+
+x-application: &application
+  <<: *journaux
+  image: csav-copilot:local
+  # Construite ici, jamais cherchée sur Docker Hub.
+  pull_policy: never
+  restart: unless-stopped
+  env_file: .env
+  environment: &environnement
+    NODE_ENV: production
+    PORT: '3000'
+    DATABASE_URL: postgresql://csav:${POSTGRES_PASSWORD}@postgres:5432/csav?schema=public
+    REDIS_URL: redis://redis:6379
+  depends_on:
+    migrations: { condition: service_completed_successfully }
+    redis: { condition: service_healthy }
+
+services:
+  postgres:
+    <<: *journaux
+    # 18 : relit les exports de toutes les versions plus anciennes.
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: csav
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: csav
+    volumes:
+      - base:/var/lib/postgresql
+    healthcheck:
+      # -h : pendant sa première initialisation, la base ne répond qu'en local.
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U csav -d csav']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    <<: *journaux
+    image: redis:7-alpine
+    restart: unless-stopped
+    # La file d'attente survit à un redémarrage, et n'évince jamais une tâche.
+    command: ['redis-server', '--appendonly', 'yes', '--maxmemory-policy', 'noeviction']
+    volumes:
+      - file:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  migrations:
+    <<: *application
+    build: ..
+    pull_policy: build
+    restart: 'no'
+    command: ['npx', 'prisma', 'migrate', 'deploy']
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  api:
+    <<: *application
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://127.0.0.1:3000/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  worker:
+    <<: *application
+    command: ['node', 'dist/worker.js']
+
+  # Tâches de nuit (4 h UTC). L'écoute Gmail expire au bout de 7 jours : elle est
+  # aussi vérifiée à chaque démarrage, au cas où la machine était éteinte à 4 h.
+  cron:
+    <<: *application
+    init: true
+    command:
+      - sh
+      - -c
+      - |
+        node dist/cron.js watch || true
+        while :; do
+          sleep $$(( (100800 - $$(date +%s) % 86400) % 86400 + 1 ))
+          node dist/cron.js || true
+        done
+
+  # Une copie de la base à chaque démarrage puis chaque jour, 14 jours gardés.
+  sauvegardes:
+    <<: *journaux
+    image: postgres:18-alpine
+    restart: unless-stopped
+    init: true
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./sauvegardes:/sauvegardes
+    depends_on:
+      migrations: { condition: service_completed_successfully }
+    command:
+      - sh
+      - -c
+      - |
+        umask 077
+        while :; do
+          f=/sauvegardes/csav-$$(date +%Y%m%d-%H%M%S).dump
+          if pg_dump -h postgres -U csav -Fc csav > "$$f.partiel"; then
+            mv "$$f.partiel" "$$f" && echo "Sauvegarde faite : $$f"
+            find /sauvegardes -name 'csav-*.dump' -mtime +14 -delete
+          else
+            rm -f "$$f.partiel"; echo 'SAUVEGARDE EN ECHEC' >&2
+          fi
+          sleep 86400
+        done
+
+  # Serveur avec adresse publique : HTTPS automatique.
+  caddy:
+    <<: *journaux
+    profiles: [serveur]
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    environment:
+      DOMAINE: ${DOMAINE}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificats:/data
+    depends_on: [api]
+
+  # Ordinateur à la maison : Cloudflare apporte l'adresse et le HTTPS, sans
+  # ouvrir la box.
+  tunnel:
+    <<: *journaux
+    profiles: [maison]
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: ['tunnel', '--no-autoupdate', 'run']
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: [api]
+
+volumes:
+  base:
+  file:
+  certificats:
